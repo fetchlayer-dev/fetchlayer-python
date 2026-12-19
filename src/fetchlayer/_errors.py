@@ -115,7 +115,7 @@ class NotFoundError(APIError):
 
 
 class RateLimitError(APIError):
-    """429: ``quota_exceeded`` (a rate limit; retryable) or ``spend_cap_reached`` (not retryable)."""
+    """429: ``quota_exceeded`` (your account's quota) or ``spend_cap_reached`` (a team spending limit). Check ``retryable``."""
 
 
 class InternalServerError(APIError):

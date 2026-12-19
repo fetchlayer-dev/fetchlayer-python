@@ -176,7 +176,7 @@ class FetchLayer(_BaseClient, _SyncPlatforms):
         timeout: HTTP timeout in seconds (default 180). A call that sends ``timeout_ms``
             waits at least that long plus 10 seconds.
         max_retries: Retries on 429/503 and network errors, honouring ``Retry-After`` (default 3).
-        http_client: Your own ``httpx.Client`` (proxies, transports, event hooks...).
+        http_client: Your own ``httpx.Client`` (transports, event hooks, headers...).
         default_headers: Extra headers sent with every request.
 
     Example::

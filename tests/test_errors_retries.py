@@ -86,11 +86,13 @@ def test_503_retried_then_gives_up(client: FetchLayer, waits: list[float]) -> No
 
 
 @respx.mock
-def test_not_retryable_429_is_raised_at_once(client: FetchLayer) -> None:
-    respx.post(URL).mock(return_value=err(429, "spend_cap_reached", False))
+@pytest.mark.parametrize("code", ["quota_exceeded", "spend_cap_reached"])
+def test_not_retryable_429_is_raised_at_once(client: FetchLayer, code: str) -> None:
+    # The client follows the response's retryable flag, not the code.
+    respx.post(URL).mock(return_value=err(429, code, False, **{"Retry-After": "2"}))
     with pytest.raises(RateLimitError) as ei:
         client.reddit.search(query="x")
-    assert ei.value.code == "spend_cap_reached"
+    assert ei.value.code == code and ei.value.retryable is False
     assert len(respx.calls) == 1
 
 

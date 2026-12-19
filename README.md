@@ -9,9 +9,11 @@
 [![PyPI](https://img.shields.io/pypi/v/fetchlayer.svg)](https://pypi.org/project/fetchlayer/)
 [![Python versions](https://img.shields.io/pypi/pyversions/fetchlayer.svg)](https://pypi.org/project/fetchlayer/)
 [![CI](https://github.com/fetchlayer-dev/fetchlayer-python/actions/workflows/ci.yml/badge.svg)](https://github.com/fetchlayer-dev/fetchlayer-python/actions/workflows/ci.yml)
-[![uptime](https://status.fetchlayer.dev/badge/fetchlayer/uptime.svg?days=30&label=uptime&component=api)](https://status.fetchlayer.dev/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/fetchlayer-dev/fetchlayer-python/blob/main/LICENSE)
 [![Docs](https://img.shields.io/badge/docs-fetchlayer.dev-0a7cff.svg)](https://fetchlayer.dev/documentation)
+[![requests today](https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Frequests-today&style=flat)](https://fetchlayer.dev/)
+[![MCP tools](https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fmcp-tools&style=flat)](https://fetchlayer.dev/mcp)
+[![uptime](https://status.fetchlayer.dev/badge/fetchlayer/uptime.svg?days=30&label=uptime&component=api)](https://status.fetchlayer.dev/)
 
 The official Python SDK for [FetchLayer](https://fetchlayer.dev/), the public-data API for 41 platforms. It returns Reddit, X/Twitter, TikTok, Instagram, YouTube, Threads, Bluesky, Google Search and Maps, app store, review, ad library and marketplace data as typed Python objects. One package covers every endpoint, with sync and async clients, typed errors, automatic retries and cursor pagination. It also ships ready-made tools for AI agents (OpenAI, Anthropic, LangChain).
 
@@ -215,7 +217,7 @@ except BadRequestError as e:  # 400: fix the request; e.message names the field
     print(e.code, e.message, e.missing)
 except InsufficientCreditsError:  # 402: top up at https://fetchlayer.dev/pricing
     raise
-except RateLimitError as e:  # 429 after retries: e.retry_after seconds
+except RateLimitError as e:  # 429: your account's quota or spend cap
     print(e.code, e.retry_after)
 except APIError as e:  # anything else; branch on e.code and e.retryable
     print(e.status, e.code, e.retryable, e.request_id)
@@ -228,14 +230,14 @@ except APIError as e:  # anything else; branch on e.code and e.retryable
 | 402 | `InsufficientCreditsError` | `insufficient_credits` |
 | 403 | `PermissionDeniedError` | `forbidden`, `account_restricted` |
 | 404 | `NotFoundError` | `not_found` |
-| 429 | `RateLimitError` | `quota_exceeded` (retryable), `spend_cap_reached` (not retryable) |
+| 429 | `RateLimitError` | `quota_exceeded`, `spend_cap_reached` (your account's quota or spend cap; check `retryable`) |
 | 503 | `ServiceUnavailableError` | `temporarily_unavailable`, `time_limit`, `results_not_ready`, `accounts_unavailable` |
 | other 5xx | `InternalServerError` | `internal_error`, `upstream_error` |
 | network | `APIConnectionError`, `APITimeoutError` | none |
 
 All of these subclass `fetchlayer.FetchLayerError`.
 
-**Automatic retries.** 429, 502, 503 and 504 responses, plus network errors, are retried up to `max_retries` times (default 3). The SDK waits for the `Retry-After` the API sends, or uses exponential backoff with jitter when none is sent. It never retries an error the API marks `retryable: false`, and it never waits longer than 60 seconds; past that it raises at once so you can decide. Set `FetchLayer(max_retries=0)` to turn retries off.
+**Automatic retries.** 429, 502, 503 and 504 responses that the API marks `retryable`, plus network errors, are retried up to `max_retries` times (default 3). The SDK waits for the `Retry-After` the API sends, or uses exponential backoff with jitter when none is sent. It never retries an error the API marks `retryable: false`, and it never waits longer than 60 seconds; past that it raises at once so you can decide. Set `FetchLayer(max_retries=0)` to turn retries off.
 
 ## Timeouts
 
@@ -311,7 +313,7 @@ client = FetchLayer(
     base_url="https://api.fetchlayer.dev",  # default (or FETCHLAYER_BASE_URL)
     timeout=180,  # HTTP timeout in seconds
     max_retries=3,  # 429/5xx/network retries
-    http_client=httpx.Client(proxy="http://localhost:8080"),  # bring your own httpx client
+    http_client=httpx.Client(timeout=30, headers={"User-Agent": "my-app"}),  # bring your own httpx client
     default_headers={"X-My-App": "1"},
 )
 ```
@@ -331,7 +333,7 @@ client = FetchLayer(
 
 **How do I get more than one page?** Use the `*_pages()` / `*_items()` iterators, or pass `max_items` where the endpoint supports it. See [Pagination](#pagination).
 
-**What happens when I hit a rate limit?** The SDK waits for the `Retry-After` the API sends and retries, up to `max_retries` times. Then it raises `RateLimitError`.
+**What does a 429 mean?** There are no fixed rate limits. Shared infrastructure adapts to demand, so requests can be slower when demand is high. A guaranteed requests-per-second rate exists only on dedicated enterprise plans. A 429 comes from your own account's quota or spend cap; retryable ones are retried for you.
 
 **Does it work with LangChain, the OpenAI Agents SDK or Claude?** Yes. See [Use with AI agents / MCP](#use-with-ai-agents--mcp). For no-code agents, use the [MCP server](https://fetchlayer.dev/mcp).
 
@@ -341,10 +343,13 @@ client = FetchLayer(
 
 ## Related SDKs
 
+- [fetchlayer-js](https://github.com/fetchlayer-dev/fetchlayer-js): JavaScript & TypeScript, every platform (`@fetchlayer/sdk`)
+- [fetchlayer-go](https://github.com/fetchlayer-dev/fetchlayer-go): Go, every platform
 - [twitter-scraper-js](https://github.com/fetchlayer-dev/twitter-scraper-js): FetchLayer X/Twitter API for JavaScript and TypeScript
 - [reddit-scraper-js](https://github.com/fetchlayer-dev/reddit-scraper-js): FetchLayer Reddit API for JavaScript and TypeScript
 - [youtube-scraper-js](https://github.com/fetchlayer-dev/youtube-scraper-js): FetchLayer YouTube comments API for JavaScript and TypeScript
 - [appstore-scraper-js](https://github.com/fetchlayer-dev/appstore-scraper-js): FetchLayer App Store API for JavaScript and TypeScript
+- [tiktok-scraper-js](https://github.com/fetchlayer-dev/tiktok-scraper-js): FetchLayer TikTok API for JavaScript and TypeScript
 - All FetchLayer SDKs: [github.com/fetchlayer-dev](https://github.com/fetchlayer-dev)
 
 ## Development

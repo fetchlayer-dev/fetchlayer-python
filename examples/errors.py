@@ -10,6 +10,6 @@ except BadRequestError as e:
 except InsufficientCreditsError:
     print("out of credits: https://fetchlayer.dev/pricing")
 except RateLimitError as e:
-    print("rate limited; retry after", e.retry_after, "s")
+    print("account quota or spend cap reached:", e.code, "retryable" if e.retryable else "not retryable")
 except APIError as e:
     print(e.status, e.code, "retryable" if e.retryable else "not retryable")
