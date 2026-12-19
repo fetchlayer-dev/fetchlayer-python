@@ -9,15 +9,18 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/fetchlayer/"><img alt="PyPI" src="https://img.shields.io/pypi/v/fetchlayer.svg"></a>
-  <a href="https://pypi.org/project/fetchlayer/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/fetchlayer.svg"></a>
-  <a href="https://github.com/fetchlayer-dev/fetchlayer-python/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/fetchlayer-dev/fetchlayer-python/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/fetchlayer-dev/fetchlayer-python/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href="https://fetchlayer.dev/documentation"><img alt="Docs" src="https://img.shields.io/badge/docs-fetchlayer.dev-0a7cff.svg"></a>
-  <a href="https://fetchlayer.dev/documentation"><img alt="platforms" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fplatforms&amp;style=flat"></a>
-  <a href="https://fetchlayer.dev/"><img alt="requests today" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Frequests-today&amp;style=flat"></a>
-  <a href="https://fetchlayer.dev/mcp"><img alt="MCP tools" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fmcp-tools&amp;style=flat"></a>
-  <a href="https://status.fetchlayer.dev/"><img alt="uptime" src="https://status.fetchlayer.dev/badge/fetchlayer/uptime.svg?days=30&amp;label=uptime&amp;component=api"></a>
+<a href="https://fetchlayer.dev/"><img alt="requests today" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Frequests-today&amp;style=for-the-badge&amp;color=818cf8&amp;labelColor=111111"></a>&nbsp;
+<a href="https://status.fetchlayer.dev/"><img alt="uptime" src="https://status.fetchlayer.dev/badge/fetchlayer/uptime.svg?days=30&amp;label=uptime&amp;component=api"></a>&nbsp;
+<a href="https://fetchlayer.dev/mcp"><img alt="MCP tools" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fmcp-tools&amp;style=for-the-badge&amp;color=818cf8&amp;labelColor=111111"></a>&nbsp;
+<a href="https://fetchlayer.dev/documentation"><img alt="platforms" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fplatforms&amp;style=for-the-badge&amp;color=818cf8&amp;labelColor=111111"></a>
+</p>
+
+<p align="center">
+<a href="https://pypi.org/project/fetchlayer/"><img alt="PyPI" src="https://img.shields.io/pypi/v/fetchlayer.svg"></a>&nbsp;
+<a href="https://github.com/fetchlayer-dev/fetchlayer-python/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/fetchlayer-dev/fetchlayer-python/actions/workflows/ci.yml/badge.svg"></a>&nbsp;
+<a href="https://github.com/fetchlayer-dev/fetchlayer-python/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>&nbsp;
+<a href="https://fetchlayer.dev/documentation"><img alt="Docs" src="https://img.shields.io/badge/docs-fetchlayer.dev-0a7cff.svg"></a>&nbsp;
+<a href="https://pypi.org/project/fetchlayer/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/fetchlayer.svg"></a>
 </p>
 
 The official Python SDK for [FetchLayer](https://fetchlayer.dev/), the public-data API for 41 platforms. It returns Reddit, X/Twitter, TikTok, Instagram, YouTube, Threads, Bluesky, Google Search and Maps, app store, review, ad library and marketplace data as typed Python objects. One package covers every endpoint, with sync and async clients, typed errors, automatic retries and cursor pagination. It also ships ready-made tools for AI agents (OpenAI, Anthropic, LangChain).
