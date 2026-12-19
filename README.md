@@ -7,18 +7,32 @@
 
 The official Python SDK for [FetchLayer](https://fetchlayer.dev/), the public-data API for 41 platforms: Reddit, X/Twitter, TikTok, Instagram, YouTube, Threads, Bluesky, Google Search and Maps, app stores, ad libraries, review sites and marketplaces, returned as clean JSON.
 
-> **Full release coming.** This 0.0.1 release reserves the `fetchlayer` name on PyPI. Version 0.1.0 brings typed sync and async clients for every FetchLayer endpoint, typed errors, automatic retries, cursor pagination and ready-made tools for AI agents.
+> **Full release coming.** This early release reserves the `fetchlayer` name on PyPI. Version 0.1.0 brings typed sync and async clients for every FetchLayer endpoint, typed errors, automatic retries, cursor pagination and ready-made tools for AI agents.
 
-## Use FetchLayer today
+## Quick start
 
-- **REST API:** `https://api.fetchlayer.dev`, documented at [fetchlayer.dev/documentation](https://fetchlayer.dev/documentation).
-- **MCP server:** connect Claude, Cursor or any MCP client to [mcp.fetchlayer.dev](https://fetchlayer.dev/mcp).
-- **API key:** [get one at fetchlayer.dev](https://fetchlayer.dev/signin), with 30 free requests and no card.
-- **Pricing:** per request, see [fetchlayer.dev/pricing](https://fetchlayer.dev/pricing).
+**Use it from your AI agent (no code):**
+
+```bash
+npx fetchlayer
+```
+
+This connects FetchLayer's [MCP server](https://fetchlayer.dev/mcp) to Claude Code, Codex, Cursor, VS Code and other clients. Signup is free.
+
+**Use it from code:**
 
 ```bash
 pip install fetchlayer
 ```
+
+Until 0.1.0 ships, call the REST API at `https://api.fetchlayer.dev` with your key, as described in the [documentation](https://fetchlayer.dev/documentation).
+
+## Links
+
+- [Get an API key](https://fetchlayer.dev/signin): 30 free requests, no card
+- [Documentation](https://fetchlayer.dev/documentation): every platform and endpoint
+- [MCP server](https://fetchlayer.dev/mcp)
+- [Pricing](https://fetchlayer.dev/pricing): per request
 
 ## License
 
