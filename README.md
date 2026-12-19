@@ -1,5 +1,11 @@
 # FetchLayer Python SDK
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fetchlayer-dev/fetchlayer-python/main/assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/fetchlayer-dev/fetchlayer-python/main/assets/banner-light.svg">
+  <img alt="FetchLayer for Python: official SDK for 41 platforms" src="https://raw.githubusercontent.com/fetchlayer-dev/fetchlayer-python/main/assets/banner.png" width="100%">
+</picture>
+
 [![PyPI](https://img.shields.io/pypi/v/fetchlayer.svg)](https://pypi.org/project/fetchlayer/)
 [![Python versions](https://img.shields.io/pypi/pyversions/fetchlayer.svg)](https://pypi.org/project/fetchlayer/)
 [![CI](https://github.com/fetchlayer-dev/fetchlayer-python/actions/workflows/ci.yml/badge.svg)](https://github.com/fetchlayer-dev/fetchlayer-python/actions/workflows/ci.yml)
