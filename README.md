@@ -350,6 +350,7 @@ client = FetchLayer(
 
 - [fetchlayer-js](https://github.com/fetchlayer-dev/fetchlayer-js): JavaScript & TypeScript, every platform (`@fetchlayer/sdk`)
 - [fetchlayer-go](https://github.com/fetchlayer-dev/fetchlayer-go): Go, every platform
+- [fetchlayer-rust](https://github.com/fetchlayer-dev/fetchlayer-rust): Rust, every platform, async and blocking (`cargo add fetchlayer`)
 - [twitter-scraper-js](https://github.com/fetchlayer-dev/twitter-scraper-js): FetchLayer X/Twitter API for JavaScript and TypeScript
 - [reddit-scraper-js](https://github.com/fetchlayer-dev/reddit-scraper-js): FetchLayer Reddit API for JavaScript and TypeScript
 - [youtube-scraper-js](https://github.com/fetchlayer-dev/youtube-scraper-js): FetchLayer YouTube comments API for JavaScript and TypeScript
