@@ -41,7 +41,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv venv --python 3.10 && uv pip install --resolution lowest-direct -e . pytest pytest-asyncio respx
+      - run: uv venv --python 3.10 && uv pip install --resolution lowest-direct -e . 'pytest>=8' 'pytest-asyncio>=0.24' 'respx>=0.21'
       - run: uv run --no-sync pytest -q
 
   build:
