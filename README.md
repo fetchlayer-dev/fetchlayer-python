@@ -11,6 +11,7 @@
 [![CI](https://github.com/fetchlayer-dev/fetchlayer-python/actions/workflows/ci.yml/badge.svg)](https://github.com/fetchlayer-dev/fetchlayer-python/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/fetchlayer-dev/fetchlayer-python/blob/main/LICENSE)
 [![Docs](https://img.shields.io/badge/docs-fetchlayer.dev-0a7cff.svg)](https://fetchlayer.dev/documentation)
+[![platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fplatforms&style=flat)](https://fetchlayer.dev/documentation)
 [![requests today](https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Frequests-today&style=flat)](https://fetchlayer.dev/)
 [![MCP tools](https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fmcp-tools&style=flat)](https://fetchlayer.dev/mcp)
 [![uptime](https://status.fetchlayer.dev/badge/fetchlayer/uptime.svg?days=30&label=uptime&component=api)](https://status.fetchlayer.dev/)
