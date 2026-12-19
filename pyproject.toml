@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fetchlayer"
+dynamic = ["version"]
+description = "FetchLayer Python SDK: the official client for the FetchLayer public-data API (Reddit, X/Twitter, TikTok, Instagram, YouTube, reviews, ad libraries and more) as typed JSON."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "FetchLayer" }]
+keywords = ["fetchlayer", "fetchlayer-api", "sdk", "api-client", "web-scraping", "social-media-api", "reddit-api", "twitter-api", "tiktok-api", "instagram-api", "youtube-api", "mcp", "ai-agents"]
+classifiers = [
+  "Development Status :: 1 - Planning",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Internet :: WWW/HTTP",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://fetchlayer.dev/"
+Documentation = "https://fetchlayer.dev/documentation"
+Repository = "https://github.com/fetchlayer-dev/fetchlayer-python"
+"MCP server" = "https://fetchlayer.dev/mcp"
+
+[tool.hatch.version]
+path = "src/fetchlayer/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fetchlayer"]
