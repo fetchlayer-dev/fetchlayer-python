@@ -1,0 +1,454 @@
+# FetchLayer Python SDK
+
+> The official Python SDK (`pip install fetchlayer`) for [FetchLayer](https://fetchlayer.dev/), the public-data API for 41 platforms: Reddit, X/Twitter, TikTok, Instagram, YouTube, Threads, Bluesky, Google Search and Maps, app stores, review sites, ad libraries and marketplaces. Typed sync (`FetchLayer`) and async (`AsyncFetchLayer`) clients cover every endpoint, with typed errors, automatic retries on 429/503, cursor pagination helpers and ready-made LLM tools (OpenAI, Anthropic, LangChain). No code needed for agents: `npx fetchlayer` adds the FetchLayer MCP server (https://mcp.fetchlayer.dev) to Claude Code, Codex, Cursor, VS Code and more.
+
+## Install and auth
+
+- Install: `pip install fetchlayer` (Python 3.10+)
+- Key: free at https://fetchlayer.dev/signin (30 free requests, no card); set `FETCHLAYER_API_KEY`
+- Use: `from fetchlayer import FetchLayer; client = FetchLayer(); page = client.reddit.search(query="htmx", limit=10)`
+- Pattern: `client.<platform>.<endpoint_in_snake_case>(**snake_case_params)` returns a typed model; `.to_dict()` gives the API's JSON
+- Pagination: `<method>_pages(..., max_pages=N)` / `<method>_items(...)` follow `nextCursor` -> `cursor`
+- Errors: `fetchlayer.APIError` subclasses with `.code`, `.retryable`, `.retry_after`, `.request_id`
+- Cost: one request credit per successful page; failed requests are not billed (https://fetchlayer.dev/pricing)
+
+## Guides
+
+- [README](https://github.com/fetchlayer-dev/fetchlayer-python/blob/main/README.md): full guide
+- [AGENTS.md](https://github.com/fetchlayer-dev/fetchlayer-python/blob/main/AGENTS.md): rules and recipes for AI coding agents
+- [API documentation](https://fetchlayer.dev/documentation)
+- [MCP server](https://fetchlayer.dev/mcp)
+
+## Platforms and methods
+
+### Airbnb (`client.airbnb`, https://fetchlayer.dev/documentation/airbnb)
+
+- [`client.airbnb.search_listings()`](https://fetchlayer.dev/documentation/airbnb/endpoints/search-listings): Search listings by location (also `search_listings_pages`)
+- [`client.airbnb.listing_detail()`](https://fetchlayer.dev/documentation/airbnb/endpoints/listing-detail): Read one listing in full
+- [`client.airbnb.listing_reviews()`](https://fetchlayer.dev/documentation/airbnb/endpoints/listing-reviews): Read a listing’s guest reviews (also `listing_reviews_pages`)
+- [`client.airbnb.listing_availability()`](https://fetchlayer.dev/documentation/airbnb/endpoints/listing-availability): Read a listing’s availability calendar
+- [`client.airbnb.resolve_url()`](https://fetchlayer.dev/documentation/airbnb/endpoints/resolve-url): Read an Airbnb link
+
+### AliExpress (`client.aliexpress`, https://fetchlayer.dev/documentation/aliexpress)
+
+- [`client.aliexpress.search_products()`](https://fetchlayer.dev/documentation/aliexpress/endpoints/search-products): Search products by keyword (also `search_products_pages`)
+- [`client.aliexpress.category_products()`](https://fetchlayer.dev/documentation/aliexpress/endpoints/category-products): List the products in a category (also `category_products_pages`)
+- [`client.aliexpress.product_details()`](https://fetchlayer.dev/documentation/aliexpress/endpoints/product-details): Get one product in full
+- [`client.aliexpress.product_prices()`](https://fetchlayer.dev/documentation/aliexpress/endpoints/product-prices): Check prices for up to 20 products
+- [`client.aliexpress.product_reviews()`](https://fetchlayer.dev/documentation/aliexpress/endpoints/product-reviews): Get buyer reviews for a product (also `product_reviews_pages`)
+- [`client.aliexpress.resolve_url()`](https://fetchlayer.dev/documentation/aliexpress/endpoints/resolve-url): Parse an AliExpress URL
+- [`client.aliexpress.media()`](https://fetchlayer.dev/documentation/aliexpress/endpoints/media): Download a product image or video
+
+### Amazon (`client.amazon`, https://fetchlayer.dev/documentation/amazon)
+
+- [`client.amazon.price_check()`](https://fetchlayer.dev/documentation/amazon/endpoints/price-check): Check current prices for up to 20 products
+- [`client.amazon.product_details()`](https://fetchlayer.dev/documentation/amazon/endpoints/product-details): Get one product in full
+- [`client.amazon.search_products()`](https://fetchlayer.dev/documentation/amazon/endpoints/search-products): Search products by keyword (also `search_products_pages`)
+- [`client.amazon.resolve_url()`](https://fetchlayer.dev/documentation/amazon/endpoints/resolve-url): Parse an Amazon URL
+
+### App Store (`client.appstore`, https://fetchlayer.dev/documentation/appstore)
+
+- [`client.appstore.search()`](https://fetchlayer.dev/documentation/appstore/endpoints/search): Search the App Store
+- [`client.appstore.reviews()`](https://fetchlayer.dev/documentation/appstore/endpoints/reviews): Fetch app reviews
+
+### Bing Search (`client.bing`, https://fetchlayer.dev/documentation/bing)
+
+- [`client.bing.search()`](https://fetchlayer.dev/documentation/bing/endpoints/search): Search Bing web results (also `search_pages`)
+- [`client.bing.rank_check()`](https://fetchlayer.dev/documentation/bing/endpoints/rank-check): Check where a site ranks on Bing
+- [`client.bing.suggestions()`](https://fetchlayer.dev/documentation/bing/endpoints/suggestions): Get Bing search suggestions
+- [`client.bing.news()`](https://fetchlayer.dev/documentation/bing/endpoints/news): Search Bing News
+- [`client.bing.videos()`](https://fetchlayer.dev/documentation/bing/endpoints/videos): Search Bing Videos
+- [`client.bing.resolve_url()`](https://fetchlayer.dev/documentation/bing/endpoints/resolve-url): Parse a Bing URL
+
+### Bluesky (`client.bluesky`, https://fetchlayer.dev/documentation/bluesky)
+
+- [`client.bluesky.post_detail()`](https://fetchlayer.dev/documentation/bluesky/endpoints/post-detail): Get one post in full
+- [`client.bluesky.post_replies()`](https://fetchlayer.dev/documentation/bluesky/endpoints/post-replies): Read the replies to a post
+- [`client.bluesky.post_quotes()`](https://fetchlayer.dev/documentation/bluesky/endpoints/post-quotes): List the posts that quote a post (also `post_quotes_pages`)
+- [`client.bluesky.post_likes()`](https://fetchlayer.dev/documentation/bluesky/endpoints/post-likes): List the accounts that liked a post (also `post_likes_pages`)
+- [`client.bluesky.post_reposts()`](https://fetchlayer.dev/documentation/bluesky/endpoints/post-reposts): List the accounts that reposted a post (also `post_reposts_pages`)
+- [`client.bluesky.user_profile()`](https://fetchlayer.dev/documentation/bluesky/endpoints/user-profile): Get an account’s profile
+- [`client.bluesky.user_posts()`](https://fetchlayer.dev/documentation/bluesky/endpoints/user-posts): List an account’s posts (also `user_posts_pages`)
+- [`client.bluesky.user_likes()`](https://fetchlayer.dev/documentation/bluesky/endpoints/user-likes): List the posts an account liked (also `user_likes_pages`)
+- [`client.bluesky.user_followers()`](https://fetchlayer.dev/documentation/bluesky/endpoints/user-followers): List an account’s followers (also `user_followers_pages`)
+- [`client.bluesky.user_following()`](https://fetchlayer.dev/documentation/bluesky/endpoints/user-following): List the accounts an account follows (also `user_following_pages`)
+- [`client.bluesky.search_posts()`](https://fetchlayer.dev/documentation/bluesky/endpoints/search-posts): Search posts (also `search_posts_pages`)
+- [`client.bluesky.hashtag_posts()`](https://fetchlayer.dev/documentation/bluesky/endpoints/hashtag-posts): Posts carrying a hashtag (also `hashtag_posts_pages`)
+- [`client.bluesky.search_users()`](https://fetchlayer.dev/documentation/bluesky/endpoints/search-users): Search accounts (also `search_users_pages`)
+- [`client.bluesky.trending_topics()`](https://fetchlayer.dev/documentation/bluesky/endpoints/trending-topics): What is trending now
+- [`client.bluesky.topic_posts()`](https://fetchlayer.dev/documentation/bluesky/endpoints/topic-posts): The posts behind a trending topic (also `topic_posts_pages`)
+- [`client.bluesky.feed_posts()`](https://fetchlayer.dev/documentation/bluesky/endpoints/feed-posts): Read a custom feed (also `feed_posts_pages`)
+- [`client.bluesky.feed_detail()`](https://fetchlayer.dev/documentation/bluesky/endpoints/feed-detail): Describe a custom feed (also `feed_detail_pages`)
+- [`client.bluesky.list_detail()`](https://fetchlayer.dev/documentation/bluesky/endpoints/list-detail): Read a list and its members (also `list_detail_pages`)
+- [`client.bluesky.list_posts()`](https://fetchlayer.dev/documentation/bluesky/endpoints/list-posts): Recent posts by a list’s members (also `list_posts_pages`)
+- [`client.bluesky.starter_pack()`](https://fetchlayer.dev/documentation/bluesky/endpoints/starter-pack): Read a starter pack (also `starter_pack_pages`)
+- [`client.bluesky.resolve_url()`](https://fetchlayer.dev/documentation/bluesky/endpoints/resolve-url): Parse a Bluesky link
+- [`client.bluesky.media()`](https://fetchlayer.dev/documentation/bluesky/endpoints/media): Download an image or video
+
+### Booking.com (`client.booking`, https://fetchlayer.dev/documentation/booking)
+
+- [`client.booking.search_hotels()`](https://fetchlayer.dev/documentation/booking/endpoints/search-hotels): Search properties by destination (also `search_hotels_pages`)
+- [`client.booking.hotel_detail()`](https://fetchlayer.dev/documentation/booking/endpoints/hotel-detail): Read one property in full
+- [`client.booking.hotel_reviews()`](https://fetchlayer.dev/documentation/booking/endpoints/hotel-reviews): Read a property’s guest reviews (also `hotel_reviews_pages`)
+- [`client.booking.resolve_url()`](https://fetchlayer.dev/documentation/booking/endpoints/resolve-url): Read a Booking.com link
+
+### ChatGPT (AI mentions) (`client.chatgpt`, https://fetchlayer.dev/documentation/chatgpt)
+
+- [`client.chatgpt.mentions()`](https://fetchlayer.dev/documentation/chatgpt/endpoints/mentions): Check brand mentions and citations
+- [`client.chatgpt.ai_rank()`](https://fetchlayer.dev/documentation/chatgpt/endpoints/ai-rank): Track where a brand ranks in ChatGPT answers
+- [`client.chatgpt.ask()`](https://fetchlayer.dev/documentation/chatgpt/endpoints/ask): Ask ChatGPT and get the answer with its sources
+- [`client.chatgpt.prompt_discovery()`](https://fetchlayer.dev/documentation/chatgpt/endpoints/prompt-discovery): Find the prompts and searches that lead to a topic
+- [`client.chatgpt.visibility_report()`](https://fetchlayer.dev/documentation/chatgpt/endpoints/visibility-report): Share of voice across prompts and brands
+- [`client.chatgpt.end_thread()`](https://fetchlayer.dev/documentation/chatgpt/endpoints/end-thread): End a follow-up conversation
+- [`client.chatgpt.report()`](https://fetchlayer.dev/documentation/chatgpt/endpoints/report): The rest of a report handed off with waitSeconds
+
+### Douyin (`client.douyin`, https://fetchlayer.dev/documentation/douyin)
+
+- [`client.douyin.video_detail()`](https://fetchlayer.dev/documentation/douyin/endpoints/video-detail): Get one video in full
+- [`client.douyin.video_comments()`](https://fetchlayer.dev/documentation/douyin/endpoints/video-comments): Read the comments on a video (also `video_comments_pages`)
+- [`client.douyin.comment_replies()`](https://fetchlayer.dev/documentation/douyin/endpoints/comment-replies): Read the replies to a comment (also `comment_replies_pages`)
+- [`client.douyin.related_videos()`](https://fetchlayer.dev/documentation/douyin/endpoints/related-videos): Videos recommended alongside a video
+- [`client.douyin.collection_videos()`](https://fetchlayer.dev/documentation/douyin/endpoints/collection-videos): Every video in a collection (also `collection_videos_pages`)
+- [`client.douyin.user_profile()`](https://fetchlayer.dev/documentation/douyin/endpoints/user-profile): Get an account’s profile
+- [`client.douyin.user_videos()`](https://fetchlayer.dev/documentation/douyin/endpoints/user-videos): List an account’s recent videos
+- [`client.douyin.trending()`](https://fetchlayer.dev/documentation/douyin/endpoints/trending): Get the hot-search board
+- [`client.douyin.hashtag_detail()`](https://fetchlayer.dev/documentation/douyin/endpoints/hashtag-detail): Get a hashtag’s summary
+- [`client.douyin.resolve_url()`](https://fetchlayer.dev/documentation/douyin/endpoints/resolve-url): Parse a Douyin link
+
+### DuckDuckGo Search (`client.duckduckgo`, https://fetchlayer.dev/documentation/duckduckgo)
+
+- [`client.duckduckgo.search()`](https://fetchlayer.dev/documentation/duckduckgo/endpoints/search): Search DuckDuckGo web results (also `search_pages`)
+- [`client.duckduckgo.rank_check()`](https://fetchlayer.dev/documentation/duckduckgo/endpoints/rank-check): Check where a site ranks for a query
+- [`client.duckduckgo.instant_answer()`](https://fetchlayer.dev/documentation/duckduckgo/endpoints/instant-answer): Get the instant answer for a query
+- [`client.duckduckgo.suggestions()`](https://fetchlayer.dev/documentation/duckduckgo/endpoints/suggestions): Get search suggestions for a partial query
+- [`client.duckduckgo.news()`](https://fetchlayer.dev/documentation/duckduckgo/endpoints/news): Search DuckDuckGo News
+- [`client.duckduckgo.videos()`](https://fetchlayer.dev/documentation/duckduckgo/endpoints/videos): Search DuckDuckGo Videos
+- [`client.duckduckgo.images()`](https://fetchlayer.dev/documentation/duckduckgo/endpoints/images): Search DuckDuckGo Images
+- [`client.duckduckgo.resolve_url()`](https://fetchlayer.dev/documentation/duckduckgo/endpoints/resolve-url): Parse a DuckDuckGo URL
+
+### eBay (`client.ebay`, https://fetchlayer.dev/documentation/ebay)
+
+- [`client.ebay.search_listings()`](https://fetchlayer.dev/documentation/ebay/endpoints/search-listings): Search live listings (also `search_listings_pages`)
+- [`client.ebay.listing_details()`](https://fetchlayer.dev/documentation/ebay/endpoints/listing-details): Get one listing in full
+- [`client.ebay.price_check()`](https://fetchlayer.dev/documentation/ebay/endpoints/price-check): Check prices for many listings
+- [`client.ebay.seller_feedback()`](https://fetchlayer.dev/documentation/ebay/endpoints/seller-feedback): Read a seller's feedback (also `seller_feedback_pages`)
+- [`client.ebay.product_reviews()`](https://fetchlayer.dev/documentation/ebay/endpoints/product-reviews): Read product reviews (also `product_reviews_pages`)
+- [`client.ebay.resolve_url()`](https://fetchlayer.dev/documentation/ebay/endpoints/resolve-url): Parse an eBay URL
+
+### Email Finder (`client.email_finder`, https://fetchlayer.dev/documentation/email-finder)
+
+- [`client.email_finder.find_email()`](https://fetchlayer.dev/documentation/email-finder/endpoints/find-email): Find a contact email
+- [`client.email_finder.resolve_target()`](https://fetchlayer.dev/documentation/email-finder/endpoints/resolve-target): Parse a target
+
+### Facebook Ad Library (`client.facebook_ad_library`, https://fetchlayer.dev/documentation/facebook-ad-library)
+
+- [`client.facebook_ad_library.search_ads()`](https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/search-ads): Search ads by keyword (also `search_ads_pages`)
+- [`client.facebook_ad_library.advertiser_ads()`](https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/advertiser-ads): Get every ad one advertiser runs (also `advertiser_ads_pages`)
+- [`client.facebook_ad_library.search_advertisers()`](https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/search-advertisers): Find advertisers by name
+- [`client.facebook_ad_library.advertiser_profile()`](https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/advertiser-profile): Get an advertiser's profile
+- [`client.facebook_ad_library.ad_detail()`](https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/ad-detail): Get one ad in full
+- [`client.facebook_ad_library.ad_media()`](https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/ad-media): Get an ad's videos and images
+- [`client.facebook_ad_library.media()`](https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/media): Download an ad media file
+- [`client.facebook_ad_library.resolve_url()`](https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/resolve-url): Parse an Ad Library URL
+
+### Facebook Marketplace (`client.facebook_marketplace`, https://fetchlayer.dev/documentation/facebook-marketplace)
+
+- [`client.facebook_marketplace.search_listings()`](https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/search-listings): Search listings (also `search_listings_pages`)
+- [`client.facebook_marketplace.category_listings()`](https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/category-listings): Browse a category (also `category_listings_pages`)
+- [`client.facebook_marketplace.listing_detail()`](https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/listing-detail): Read one listing in full
+- [`client.facebook_marketplace.locations()`](https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/locations): Places to search around
+- [`client.facebook_marketplace.resolve_url()`](https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/resolve-url): Parse a Marketplace link
+- [`client.facebook_marketplace.media()`](https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/media): Download a photo
+
+### Flight Search (`client.flights`, https://fetchlayer.dev/documentation/flights)
+
+- [`client.flights.search()`](https://fetchlayer.dev/documentation/flights/endpoints/search): Search flights by route and date
+
+### Glassdoor (`client.glassdoor`, https://fetchlayer.dev/documentation/glassdoor)
+
+- [`client.glassdoor.search_companies()`](https://fetchlayer.dev/documentation/glassdoor/endpoints/search-companies): Find companies by name
+- [`client.glassdoor.company_profile()`](https://fetchlayer.dev/documentation/glassdoor/endpoints/company-profile): Get a company's ratings profile
+- [`client.glassdoor.company_reviews()`](https://fetchlayer.dev/documentation/glassdoor/endpoints/company-reviews): Get a company's employee reviews (also `company_reviews_pages`)
+- [`client.glassdoor.company_salaries()`](https://fetchlayer.dev/documentation/glassdoor/endpoints/company-salaries): Get reported pay by role
+- [`client.glassdoor.interview_reports()`](https://fetchlayer.dev/documentation/glassdoor/endpoints/interview-reports): Get candidate interview reports (also `interview_reports_pages`)
+- [`client.glassdoor.resolve_url()`](https://fetchlayer.dev/documentation/glassdoor/endpoints/resolve-url): Parse a Glassdoor URL
+
+### Goodreads (`client.goodreads`, https://fetchlayer.dev/documentation/goodreads)
+
+- [`client.goodreads.book_detail()`](https://fetchlayer.dev/documentation/goodreads/endpoints/book-detail): Get one book in full
+- [`client.goodreads.book_reviews()`](https://fetchlayer.dev/documentation/goodreads/endpoints/book-reviews): Read a book’s reviews (also `book_reviews_pages`)
+- [`client.goodreads.review_comments()`](https://fetchlayer.dev/documentation/goodreads/endpoints/review-comments): Read the comments under a review (also `review_comments_pages`)
+- [`client.goodreads.book_editions()`](https://fetchlayer.dev/documentation/goodreads/endpoints/book-editions): List every edition of a book (also `book_editions_pages`)
+- [`client.goodreads.search_books()`](https://fetchlayer.dev/documentation/goodreads/endpoints/search-books): Search books (also `search_books_pages`)
+- [`client.goodreads.search_authors()`](https://fetchlayer.dev/documentation/goodreads/endpoints/search-authors): Search authors (also `search_authors_pages`)
+- [`client.goodreads.author_profile()`](https://fetchlayer.dev/documentation/goodreads/endpoints/author-profile): Get an author’s profile
+- [`client.goodreads.author_books()`](https://fetchlayer.dev/documentation/goodreads/endpoints/author-books): List every book by an author (also `author_books_pages`)
+- [`client.goodreads.quotes()`](https://fetchlayer.dev/documentation/goodreads/endpoints/quotes): Read quotes (also `quotes_pages`)
+- [`client.goodreads.series()`](https://fetchlayer.dev/documentation/goodreads/endpoints/series): Get a series in reading order
+- [`client.goodreads.list()`](https://fetchlayer.dev/documentation/goodreads/endpoints/list): Read a Listopia list (also `list_pages`)
+- [`client.goodreads.resolve_url()`](https://fetchlayer.dev/documentation/goodreads/endpoints/resolve-url): Resolve a Goodreads link
+
+### Google Ad Library (`client.google_ad_library`, https://fetchlayer.dev/documentation/google-ad-library)
+
+- [`client.google_ad_library.search_ads()`](https://fetchlayer.dev/documentation/google-ad-library/endpoints/search-ads): Find the ads a brand is running (also `search_ads_pages`)
+- [`client.google_ad_library.advertiser_ads()`](https://fetchlayer.dev/documentation/google-ad-library/endpoints/advertiser-ads): Get every ad one advertiser runs (also `advertiser_ads_pages`)
+- [`client.google_ad_library.search_advertisers()`](https://fetchlayer.dev/documentation/google-ad-library/endpoints/search-advertisers): Find advertisers by name
+- [`client.google_ad_library.advertiser_profile()`](https://fetchlayer.dev/documentation/google-ad-library/endpoints/advertiser-profile): Get an advertiser's verified identity
+- [`client.google_ad_library.ad_detail()`](https://fetchlayer.dev/documentation/google-ad-library/endpoints/ad-detail): Get one ad in full
+- [`client.google_ad_library.ad_media()`](https://fetchlayer.dev/documentation/google-ad-library/endpoints/ad-media): Get an ad's videos and images
+- [`client.google_ad_library.media()`](https://fetchlayer.dev/documentation/google-ad-library/endpoints/media): Download an ad media file
+- [`client.google_ad_library.resolve_url()`](https://fetchlayer.dev/documentation/google-ad-library/endpoints/resolve-url): Parse an Ad Library URL
+
+### Google Maps (`client.google_maps`, https://fetchlayer.dev/documentation/google-maps)
+
+- [`client.google_maps.place_search()`](https://fetchlayer.dev/documentation/google-maps/endpoints/place-search): Search Google Maps for places (also `place_search_pages`)
+- [`client.google_maps.place_details()`](https://fetchlayer.dev/documentation/google-maps/endpoints/place-details): Get one Google Maps place in full
+- [`client.google_maps.place_contacts()`](https://fetchlayer.dev/documentation/google-maps/endpoints/place-contacts): Collect contact details from place websites
+- [`client.google_maps.reviews()`](https://fetchlayer.dev/documentation/google-maps/endpoints/reviews): Fetch place reviews
+
+### Google Play Store (`client.playstore`, https://fetchlayer.dev/documentation/playstore)
+
+- [`client.playstore.search()`](https://fetchlayer.dev/documentation/playstore/endpoints/search): Search Google Play apps
+- [`client.playstore.reviews()`](https://fetchlayer.dev/documentation/playstore/endpoints/reviews): Fetch app reviews
+
+### Google Search (`client.google_search`, https://fetchlayer.dev/documentation/google-search)
+
+- [`client.google_search.search()`](https://fetchlayer.dev/documentation/google-search/endpoints/search): Search Google web results (also `search_pages`)
+- [`client.google_search.rank_check()`](https://fetchlayer.dev/documentation/google-search/endpoints/rank-check): Check where a site ranks on Google
+- [`client.google_search.autocomplete()`](https://fetchlayer.dev/documentation/google-search/endpoints/autocomplete): Get Google search suggestions
+- [`client.google_search.resolve_url()`](https://fetchlayer.dev/documentation/google-search/endpoints/resolve-url): Parse a Google search URL
+
+### Instagram (`client.instagram`, https://fetchlayer.dev/documentation/instagram)
+
+- [`client.instagram.user_profile()`](https://fetchlayer.dev/documentation/instagram/endpoints/user-profile): Get an Instagram account profile
+- [`client.instagram.user_posts()`](https://fetchlayer.dev/documentation/instagram/endpoints/user-posts): List an account’s posts (also `user_posts_pages`)
+- [`client.instagram.hashtag_posts()`](https://fetchlayer.dev/documentation/instagram/endpoints/hashtag-posts): List the posts for a hashtag (also `hashtag_posts_pages`)
+- [`client.instagram.tagged_posts()`](https://fetchlayer.dev/documentation/instagram/endpoints/tagged-posts): List the posts an account is tagged in (also `tagged_posts_pages`)
+- [`client.instagram.user_reels()`](https://fetchlayer.dev/documentation/instagram/endpoints/user-reels): List an account’s reels (also `user_reels_pages`)
+- [`client.instagram.trial_reels()`](https://fetchlayer.dev/documentation/instagram/endpoints/trial-reels): List an account’s trial reels
+- [`client.instagram.user_stories()`](https://fetchlayer.dev/documentation/instagram/endpoints/user-stories): Read an account’s active stories
+- [`client.instagram.post_detail()`](https://fetchlayer.dev/documentation/instagram/endpoints/post-detail): Get one post or reel in full
+- [`client.instagram.post_comments()`](https://fetchlayer.dev/documentation/instagram/endpoints/post-comments): Read a post’s comments (also `post_comments_pages`)
+- [`client.instagram.comment_replies()`](https://fetchlayer.dev/documentation/instagram/endpoints/comment-replies): Read the replies to a comment (also `comment_replies_pages`)
+- [`client.instagram.reels_feed()`](https://fetchlayer.dev/documentation/instagram/endpoints/reels-feed): Browse popular reels (also `reels_feed_pages`)
+- [`client.instagram.reels_search()`](https://fetchlayer.dev/documentation/instagram/endpoints/reels-search): Search reels by keyword (also `reels_search_pages`)
+- [`client.instagram.trending_searches()`](https://fetchlayer.dev/documentation/instagram/endpoints/trending-searches): List what Instagram is trending
+- [`client.instagram.resolve_url()`](https://fetchlayer.dev/documentation/instagram/endpoints/resolve-url): Parse an Instagram URL (free)
+- [`client.instagram.media()`](https://fetchlayer.dev/documentation/instagram/endpoints/media): Stream an image or video asset
+
+### Link in Bio (`client.link_in_bio`, https://fetchlayer.dev/documentation/link-in-bio)
+
+- [`client.link_in_bio.profile()`](https://fetchlayer.dev/documentation/link-in-bio/endpoints/profile): Get a link-in-bio page in full
+- [`client.link_in_bio.links()`](https://fetchlayer.dev/documentation/link-in-bio/endpoints/links): List the links on a page
+- [`client.link_in_bio.unwrap_link()`](https://fetchlayer.dev/documentation/link-in-bio/endpoints/unwrap-link): Follow one link to where it really goes
+- [`client.link_in_bio.detect_provider()`](https://fetchlayer.dev/documentation/link-in-bio/endpoints/detect-provider): Identify which service an address belongs to
+- [`client.link_in_bio.resolve_url()`](https://fetchlayer.dev/documentation/link-in-bio/endpoints/resolve-url): Parse a link-page address (free)
+
+### LinkedIn Ad Library (`client.linkedin_ad_library`, https://fetchlayer.dev/documentation/linkedin-ad-library)
+
+- [`client.linkedin_ad_library.search_ads()`](https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/search-ads): Search ads by keyword (also `search_ads_pages`)
+- [`client.linkedin_ad_library.advertiser_ads()`](https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/advertiser-ads): Get every ad one advertiser runs (also `advertiser_ads_pages`)
+- [`client.linkedin_ad_library.search_advertisers()`](https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/search-advertisers): Find advertisers by name
+- [`client.linkedin_ad_library.ad_detail()`](https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/ad-detail): Get one ad in full
+- [`client.linkedin_ad_library.ad_media()`](https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/ad-media): Get an ad's videos and images
+- [`client.linkedin_ad_library.media()`](https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/media): Download an ad media file
+- [`client.linkedin_ad_library.resolve_url()`](https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/resolve-url): Parse an Ad Library URL
+
+### MakerWorld (`client.makerworld`, https://fetchlayer.dev/documentation/makerworld)
+
+- [`client.makerworld.search_models()`](https://fetchlayer.dev/documentation/makerworld/endpoints/search-models): Search models by keyword (also `search_models_pages`)
+- [`client.makerworld.model_detail()`](https://fetchlayer.dev/documentation/makerworld/endpoints/model-detail): Get one model in full
+- [`client.makerworld.search_designers()`](https://fetchlayer.dev/documentation/makerworld/endpoints/search-designers): Find designers by name (also `search_designers_pages`)
+- [`client.makerworld.designer_profile()`](https://fetchlayer.dev/documentation/makerworld/endpoints/designer-profile): Get a designer's profile
+- [`client.makerworld.search_collections()`](https://fetchlayer.dev/documentation/makerworld/endpoints/search-collections): Search collections by keyword (also `search_collections_pages`)
+- [`client.makerworld.collection_detail()`](https://fetchlayer.dev/documentation/makerworld/endpoints/collection-detail): Get one collection and its models (also `collection_detail_pages`)
+- [`client.makerworld.categories()`](https://fetchlayer.dev/documentation/makerworld/endpoints/categories): List model categories
+- [`client.makerworld.contests()`](https://fetchlayer.dev/documentation/makerworld/endpoints/contests): List design contests
+- [`client.makerworld.resolve_url()`](https://fetchlayer.dev/documentation/makerworld/endpoints/resolve-url): Parse a MakerWorld URL
+- [`client.makerworld.media()`](https://fetchlayer.dev/documentation/makerworld/endpoints/media): Download a model image
+
+### Printables (`client.printables`, https://fetchlayer.dev/documentation/printables)
+
+- [`client.printables.search_models()`](https://fetchlayer.dev/documentation/printables/endpoints/search-models): Search models by keyword (also `search_models_pages`)
+- [`client.printables.browse_models()`](https://fetchlayer.dev/documentation/printables/endpoints/browse-models): Browse models without a keyword (also `browse_models_pages`)
+- [`client.printables.model_detail()`](https://fetchlayer.dev/documentation/printables/endpoints/model-detail): Get one model in full
+- [`client.printables.user_profile()`](https://fetchlayer.dev/documentation/printables/endpoints/user-profile): Get a designer's profile
+- [`client.printables.user_models()`](https://fetchlayer.dev/documentation/printables/endpoints/user-models): List a designer’s published models (also `user_models_pages`)
+- [`client.printables.user_collections()`](https://fetchlayer.dev/documentation/printables/endpoints/user-collections): List a designer's public collections
+- [`client.printables.collection_detail()`](https://fetchlayer.dev/documentation/printables/endpoints/collection-detail): Get one collection
+- [`client.printables.contests()`](https://fetchlayer.dev/documentation/printables/endpoints/contests): List design contests
+- [`client.printables.contest_detail()`](https://fetchlayer.dev/documentation/printables/endpoints/contest-detail): Get one contest and its winners
+- [`client.printables.filter_values()`](https://fetchlayer.dev/documentation/printables/endpoints/filter-values): Get the ids the filters take
+- [`client.printables.resolve_url()`](https://fetchlayer.dev/documentation/printables/endpoints/resolve-url): Parse a Printables URL
+- [`client.printables.media()`](https://fetchlayer.dev/documentation/printables/endpoints/media): Download an image or document
+
+### Product Hunt (`client.producthunt`, https://fetchlayer.dev/documentation/producthunt)
+
+- [`client.producthunt.search_products()`](https://fetchlayer.dev/documentation/producthunt/endpoints/search-products): Search products by keyword (also `search_products_pages`)
+- [`client.producthunt.product_detail()`](https://fetchlayer.dev/documentation/producthunt/endpoints/product-detail): Read a product and its launch
+- [`client.producthunt.product_comments()`](https://fetchlayer.dev/documentation/producthunt/endpoints/product-comments): Get a launch's comment threads (also `product_comments_pages`)
+- [`client.producthunt.leaderboard()`](https://fetchlayer.dev/documentation/producthunt/endpoints/leaderboard): Ranked launches for a period (also `leaderboard_pages`)
+- [`client.producthunt.topic_products()`](https://fetchlayer.dev/documentation/producthunt/endpoints/topic-products): Products in a topic (also `topic_products_pages`)
+- [`client.producthunt.collections()`](https://fetchlayer.dev/documentation/producthunt/endpoints/collections): Search or browse collections (also `collections_pages`)
+- [`client.producthunt.user_profile()`](https://fetchlayer.dev/documentation/producthunt/endpoints/user-profile): Get a maker or hunter profile
+- [`client.producthunt.media()`](https://fetchlayer.dev/documentation/producthunt/endpoints/media): Download a product or launch image
+- [`client.producthunt.resolve_url()`](https://fetchlayer.dev/documentation/producthunt/endpoints/resolve-url): Parse a Product Hunt URL
+
+### Reddit (`client.reddit`, https://fetchlayer.dev/documentation/reddit)
+
+- [`client.reddit.search()`](https://fetchlayer.dev/documentation/reddit/endpoints/search): Posts matching a keyword — globally or within a subreddit (also `search_pages`)
+- [`client.reddit.search_comments()`](https://fetchlayer.dev/documentation/reddit/endpoints/search-comments): Comments matching a keyword — globally or within a subreddit (also `search_comments_pages`)
+- [`client.reddit.post()`](https://fetchlayer.dev/documentation/reddit/endpoints/post): Full post body + depth-limited comment tree
+- [`client.reddit.more_comments()`](https://fetchlayer.dev/documentation/reddit/endpoints/more-comments): Load the replies a post response left out
+- [`client.reddit.community_posts()`](https://fetchlayer.dev/documentation/reddit/endpoints/community-posts): Posts from any subreddit — hot, new, top, rising (also `community_posts_pages`)
+- [`client.reddit.domain_posts()`](https://fetchlayer.dev/documentation/reddit/endpoints/domain-posts): Posts that link to a site — hot, new, top, rising (also `domain_posts_pages`)
+- [`client.reddit.community_details()`](https://fetchlayer.dev/documentation/reddit/endpoints/community-details): Subreddit metadata and rules — activity, description, rules, and branding
+- [`client.reddit.user_profile()`](https://fetchlayer.dev/documentation/reddit/endpoints/user-profile): Karma, bio, account age, and public profile info
+- [`client.reddit.user_posts()`](https://fetchlayer.dev/documentation/reddit/endpoints/user-posts): All public posts submitted by a user (also `user_posts_pages`)
+- [`client.reddit.user_comments()`](https://fetchlayer.dev/documentation/reddit/endpoints/user-comments): Comment history for any public user (also `user_comments_pages`)
+- [`client.reddit.community_comments()`](https://fetchlayer.dev/documentation/reddit/endpoints/community-comments): The latest comments in a subreddit (also `community_comments_pages`)
+- [`client.reddit.search_communities()`](https://fetchlayer.dev/documentation/reddit/endpoints/search-communities): Find subreddits by keyword (also `search_communities_pages`)
+- [`client.reddit.search_users()`](https://fetchlayer.dev/documentation/reddit/endpoints/search-users): Find Reddit users by name (also `search_users_pages`)
+- [`client.reddit.comment_permalink()`](https://fetchlayer.dev/documentation/reddit/endpoints/comment-permalink): Single comment with parent context and replies
+- [`client.reddit.popular()`](https://fetchlayer.dev/documentation/reddit/endpoints/popular): r/popular — trending posts across Reddit right now (also `popular_pages`)
+- [`client.reddit.leaderboard()`](https://fetchlayer.dev/documentation/reddit/endpoints/leaderboard): Popular communities leaderboard (also `leaderboard_pages`)
+- [`client.reddit.resolve_url_type()`](https://fetchlayer.dev/documentation/reddit/endpoints/resolve-url-type): Identify what a Reddit URL points to
+- [`client.reddit.explore()`](https://fetchlayer.dev/documentation/reddit/endpoints/explore): Browse communities grouped by topic
+
+### Shopify stores (`client.shopify_stores`, https://fetchlayer.dev/documentation/shopify-stores)
+
+- [`client.shopify_stores.detect_store()`](https://fetchlayer.dev/documentation/shopify-stores/endpoints/detect-store): Check whether a domain is Shopify
+- [`client.shopify_stores.store_profile()`](https://fetchlayer.dev/documentation/shopify-stores/endpoints/store-profile): Get a store's profile
+- [`client.shopify_stores.products()`](https://fetchlayer.dev/documentation/shopify-stores/endpoints/products): List a store's products (also `products_pages`)
+- [`client.shopify_stores.product_detail()`](https://fetchlayer.dev/documentation/shopify-stores/endpoints/product-detail): Get one product in full
+- [`client.shopify_stores.collections()`](https://fetchlayer.dev/documentation/shopify-stores/endpoints/collections): List collections, or one collection's products (also `collections_pages`)
+- [`client.shopify_stores.review_providers()`](https://fetchlayer.dev/documentation/shopify-stores/endpoints/review-providers): Find the review service a store uses
+- [`client.shopify_stores.product_reviews()`](https://fetchlayer.dev/documentation/shopify-stores/endpoints/product-reviews): Get a product's reviews (also `product_reviews_pages`)
+- [`client.shopify_stores.store_reviews()`](https://fetchlayer.dev/documentation/shopify-stores/endpoints/store-reviews): Get a store's reviews (also `store_reviews_pages`)
+- [`client.shopify_stores.media()`](https://fetchlayer.dev/documentation/shopify-stores/endpoints/media): Download a product image
+- [`client.shopify_stores.resolve_url()`](https://fetchlayer.dev/documentation/shopify-stores/endpoints/resolve-url): Parse a store URL
+
+### Temu (`client.temu`, https://fetchlayer.dev/documentation/temu)
+
+- [`client.temu.product()`](https://fetchlayer.dev/documentation/temu/endpoints/product): Get one product in full
+- [`client.temu.price_check()`](https://fetchlayer.dev/documentation/temu/endpoints/price-check): Check current prices
+- [`client.temu.resolve_url()`](https://fetchlayer.dev/documentation/temu/endpoints/resolve-url): Parse a Temu URL
+
+### Threads (`client.threads`, https://fetchlayer.dev/documentation/threads)
+
+- [`client.threads.post_detail()`](https://fetchlayer.dev/documentation/threads/endpoints/post-detail): Get one post in full
+- [`client.threads.post_replies()`](https://fetchlayer.dev/documentation/threads/endpoints/post-replies): Read the replies to a post (also `post_replies_pages`)
+- [`client.threads.user_profile()`](https://fetchlayer.dev/documentation/threads/endpoints/user-profile): Get an account’s profile
+- [`client.threads.user_threads()`](https://fetchlayer.dev/documentation/threads/endpoints/user-threads): List an account’s posts (also `user_threads_pages`)
+- [`client.threads.search_posts()`](https://fetchlayer.dev/documentation/threads/endpoints/search-posts): Search posts
+- [`client.threads.search_users()`](https://fetchlayer.dev/documentation/threads/endpoints/search-users): Search accounts
+- [`client.threads.topic_posts()`](https://fetchlayer.dev/documentation/threads/endpoints/topic-posts): Read the posts under a topic
+- [`client.threads.trending_topics()`](https://fetchlayer.dev/documentation/threads/endpoints/trending-topics): See what is trending
+- [`client.threads.resolve_url()`](https://fetchlayer.dev/documentation/threads/endpoints/resolve-url): Parse a Threads link
+- [`client.threads.media()`](https://fetchlayer.dev/documentation/threads/endpoints/media): Download an image or video
+
+### TikTok (`client.tiktok`, https://fetchlayer.dev/documentation/tiktok)
+
+- [`client.tiktok.user_profile()`](https://fetchlayer.dev/documentation/tiktok/endpoints/user-profile): Get a TikTok account profile
+- [`client.tiktok.user_videos()`](https://fetchlayer.dev/documentation/tiktok/endpoints/user-videos): List an account’s videos (also `user_videos_pages`)
+- [`client.tiktok.video_detail()`](https://fetchlayer.dev/documentation/tiktok/endpoints/video-detail): Get one video in full
+- [`client.tiktok.comments()`](https://fetchlayer.dev/documentation/tiktok/endpoints/comments): Read a video’s comments (also `comments_pages`)
+- [`client.tiktok.video_transcript()`](https://fetchlayer.dev/documentation/tiktok/endpoints/video-transcript): Get a video’s transcript
+- [`client.tiktok.search_videos()`](https://fetchlayer.dev/documentation/tiktok/endpoints/search-videos): Search TikTok videos (also `search_videos_pages`)
+- [`client.tiktok.hashtag_videos()`](https://fetchlayer.dev/documentation/tiktok/endpoints/hashtag-videos): List videos under a hashtag (also `hashtag_videos_pages`)
+- [`client.tiktok.resolve_url()`](https://fetchlayer.dev/documentation/tiktok/endpoints/resolve-url): Parse a TikTok URL (free)
+- [`client.tiktok.media()`](https://fetchlayer.dev/documentation/tiktok/endpoints/media): Download a video, image or cover
+
+### TikTok Ad Library (`client.tiktok_ad_library`, https://fetchlayer.dev/documentation/tiktok-ad-library)
+
+- [`client.tiktok_ad_library.search_ads()`](https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/search-ads): Search ads by keyword (also `search_ads_pages`)
+- [`client.tiktok_ad_library.advertiser_ads()`](https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/advertiser-ads): Get every ad one advertiser has run (also `advertiser_ads_pages`)
+- [`client.tiktok_ad_library.search_advertisers()`](https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/search-advertisers): Find advertisers by name
+- [`client.tiktok_ad_library.advertiser_profile()`](https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/advertiser-profile): Get an advertiser's profile
+- [`client.tiktok_ad_library.ad_detail()`](https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/ad-detail): Get one ad in full
+- [`client.tiktok_ad_library.ad_media()`](https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/ad-media): Get an ad's videos and images
+- [`client.tiktok_ad_library.media()`](https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/media): Download an ad media file
+- [`client.tiktok_ad_library.resolve_url()`](https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/resolve-url): Parse a TikTok Ad Library URL
+
+### Tripadvisor (`client.tripadvisor`, https://fetchlayer.dev/documentation/tripadvisor)
+
+- [`client.tripadvisor.search_locations()`](https://fetchlayer.dev/documentation/tripadvisor/endpoints/search-locations): Find places by name
+- [`client.tripadvisor.location_profile()`](https://fetchlayer.dev/documentation/tripadvisor/endpoints/location-profile): Get a place's profile
+- [`client.tripadvisor.location_reviews()`](https://fetchlayer.dev/documentation/tripadvisor/endpoints/location-reviews): Get a place's reviews (also `location_reviews_pages`)
+- [`client.tripadvisor.location_photos()`](https://fetchlayer.dev/documentation/tripadvisor/endpoints/location-photos): Get a place's photos (also `location_photos_pages`)
+- [`client.tripadvisor.media()`](https://fetchlayer.dev/documentation/tripadvisor/endpoints/media): Download a place photo
+- [`client.tripadvisor.resolve_url()`](https://fetchlayer.dev/documentation/tripadvisor/endpoints/resolve-url): Parse a Tripadvisor URL
+
+### Trustpilot (`client.trustpilot`, https://fetchlayer.dev/documentation/trustpilot)
+
+- [`client.trustpilot.search_companies()`](https://fetchlayer.dev/documentation/trustpilot/endpoints/search-companies): Find companies by name (also `search_companies_pages`)
+- [`client.trustpilot.company_profile()`](https://fetchlayer.dev/documentation/trustpilot/endpoints/company-profile): Get a company’s rating summary
+- [`client.trustpilot.company_reviews()`](https://fetchlayer.dev/documentation/trustpilot/endpoints/company-reviews): Get a company’s reviews (also `company_reviews_pages`)
+- [`client.trustpilot.review()`](https://fetchlayer.dev/documentation/trustpilot/endpoints/review): Get one review by id
+- [`client.trustpilot.resolve_url()`](https://fetchlayer.dev/documentation/trustpilot/endpoints/resolve-url): Parse a Trustpilot URL
+
+### Upwork (`client.upwork`, https://fetchlayer.dev/documentation/upwork)
+
+- [`client.upwork.search_jobs()`](https://fetchlayer.dev/documentation/upwork/endpoints/search-jobs): Search job postings
+- [`client.upwork.job_detail()`](https://fetchlayer.dev/documentation/upwork/endpoints/job-detail): Read one posting in full
+- [`client.upwork.resolve_url()`](https://fetchlayer.dev/documentation/upwork/endpoints/resolve-url): Parse an Upwork address
+
+### Web Unblocker (`client.web_unblocker`, https://fetchlayer.dev/documentation/web-unblocker)
+
+- [`client.web_unblocker.fetch()`](https://fetchlayer.dev/documentation/web-unblocker/endpoints/fetch): Fetch a web page (also `fetch_pages`)
+- [`client.web_unblocker.screenshot()`](https://fetchlayer.dev/documentation/web-unblocker/endpoints/screenshot): Screenshot a web page
+
+### Weibo (`client.weibo`, https://fetchlayer.dev/documentation/weibo)
+
+- [`client.weibo.post_detail()`](https://fetchlayer.dev/documentation/weibo/endpoints/post-detail): Get one post in full
+- [`client.weibo.post_comments()`](https://fetchlayer.dev/documentation/weibo/endpoints/post-comments): Read the comments on a post (also `post_comments_pages`)
+- [`client.weibo.comment_replies()`](https://fetchlayer.dev/documentation/weibo/endpoints/comment-replies): Read the replies to a comment (also `comment_replies_pages`)
+- [`client.weibo.user_profile()`](https://fetchlayer.dev/documentation/weibo/endpoints/user-profile): Get an account’s profile
+- [`client.weibo.user_posts()`](https://fetchlayer.dev/documentation/weibo/endpoints/user-posts): List an account’s posts (also `user_posts_pages`)
+- [`client.weibo.search_posts()`](https://fetchlayer.dev/documentation/weibo/endpoints/search-posts): Search posts (also `search_posts_pages`)
+- [`client.weibo.search_users()`](https://fetchlayer.dev/documentation/weibo/endpoints/search-users): Search accounts
+- [`client.weibo.trending()`](https://fetchlayer.dev/documentation/weibo/endpoints/trending): Get the hot-search list
+- [`client.weibo.resolve_url()`](https://fetchlayer.dev/documentation/weibo/endpoints/resolve-url): Parse a Weibo link
+- [`client.weibo.media()`](https://fetchlayer.dev/documentation/weibo/endpoints/media): Download a photo or video
+
+### WooCommerce stores (`client.woocommerce_stores`, https://fetchlayer.dev/documentation/woocommerce-stores)
+
+- [`client.woocommerce_stores.detect_store()`](https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/detect-store): Check a domain runs WooCommerce
+- [`client.woocommerce_stores.store_profile()`](https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/store-profile): Get a store's details
+- [`client.woocommerce_stores.products()`](https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/products): List a store's products (also `products_pages`)
+- [`client.woocommerce_stores.product_detail()`](https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/product-detail): Get one product in full
+- [`client.woocommerce_stores.categories()`](https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/categories): List a store's categories (also `categories_pages`)
+- [`client.woocommerce_stores.review_providers()`](https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/review-providers): Find where a store's reviews come from
+- [`client.woocommerce_stores.product_reviews()`](https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/product-reviews): Get a product's reviews (also `product_reviews_pages`)
+- [`client.woocommerce_stores.store_reviews()`](https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/store-reviews): Get a store's reviews (also `store_reviews_pages`)
+- [`client.woocommerce_stores.media()`](https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/media): Download a product image
+- [`client.woocommerce_stores.resolve_url()`](https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/resolve-url): Parse a store URL
+
+### X (Twitter) (`client.twitter`, https://fetchlayer.dev/documentation/twitter)
+
+- [`client.twitter.search()`](https://fetchlayer.dev/documentation/twitter/endpoints/search): Search X/Twitter by keyword (also `search_pages`)
+- [`client.twitter.tweet_detail()`](https://fetchlayer.dev/documentation/twitter/endpoints/tweet-detail): Fetch a tweet by ID
+- [`client.twitter.tweet_replies()`](https://fetchlayer.dev/documentation/twitter/endpoints/tweet-replies): Fetch replies for a tweet (also `tweet_replies_pages`)
+- [`client.twitter.tweet_quotes()`](https://fetchlayer.dev/documentation/twitter/endpoints/tweet-quotes): Get the posts that quote a post (also `tweet_quotes_pages`)
+- [`client.twitter.tweet_thread()`](https://fetchlayer.dev/documentation/twitter/endpoints/tweet-thread): Get a whole thread from any post in it (also `tweet_thread_pages`)
+- [`client.twitter.video_transcript()`](https://fetchlayer.dev/documentation/twitter/endpoints/video-transcript): Get a post’s video transcript
+- [`client.twitter.user_profile_details()`](https://fetchlayer.dev/documentation/twitter/endpoints/user-profile-details): Fetch a user profile by handle
+- [`client.twitter.about_profile()`](https://fetchlayer.dev/documentation/twitter/endpoints/about-profile): Fetch “about this profile” metadata
+- [`client.twitter.user_tweets()`](https://fetchlayer.dev/documentation/twitter/endpoints/user-tweets): Fetch tweets for a user (also `user_tweets_pages`)
+- [`client.twitter.user_replies()`](https://fetchlayer.dev/documentation/twitter/endpoints/user-replies): Fetch replies by a user (also `user_replies_pages`)
+- [`client.twitter.following()`](https://fetchlayer.dev/documentation/twitter/endpoints/following): Fetch following list (also `following_pages`)
+- [`client.twitter.followers()`](https://fetchlayer.dev/documentation/twitter/endpoints/followers): Fetch followers list (also `followers_pages`)
+- [`client.twitter.verified_followers()`](https://fetchlayer.dev/documentation/twitter/endpoints/verified-followers): Fetch blue-verified followers (also `verified_followers_pages`)
+
+### YouTube (`client.youtube`, https://fetchlayer.dev/documentation/youtube)
+
+- [`client.youtube.comments()`](https://fetchlayer.dev/documentation/youtube/endpoints/comments): Extract YouTube comments (also `comments_pages`)
+- [`client.youtube.transcript()`](https://fetchlayer.dev/documentation/youtube/endpoints/transcript): Extract YouTube transcript
+- [`client.youtube.comment_replies()`](https://fetchlayer.dev/documentation/youtube/endpoints/replies): Extract comment replies
+- [`client.youtube.search()`](https://fetchlayer.dev/documentation/youtube/endpoints/search): Search YouTube (also `search_pages`)
+- [`client.youtube.video()`](https://fetchlayer.dev/documentation/youtube/endpoints/video): Get YouTube video details
+- [`client.youtube.channel()`](https://fetchlayer.dev/documentation/youtube/endpoints/channel): Get YouTube channel details
+
+### Account (`client.account`, https://fetchlayer.dev/documentation/fetchlayer)
+
+- [`client.account.credits()`](https://fetchlayer.dev/documentation/fetchlayer/endpoints/me-credits): Available credits for the current API key owner

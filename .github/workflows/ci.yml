@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv --python 3.12 && uv pip install -e . ruff mypy pytest pytest-asyncio respx langchain-core
+      - name: ruff
+        run: uv run --no-sync ruff check . && uv run --no-sync ruff format --check .
+      - name: mypy (strict)
+        run: uv run --no-sync mypy
+      - name: generated code is up to date
+        run: |
+          uv run --no-sync python scripts/generate.py
+          git diff --exit-code -- src README.md llms.txt
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv --python ${{ matrix.python }} && uv pip install -e . pytest pytest-asyncio respx
+      - run: uv run --no-sync pytest -q
+
+  minimum-deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv --python 3.10 && uv pip install --resolution lowest-direct -e . pytest pytest-asyncio respx
+      - run: uv run --no-sync pytest -q
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build && uvx twine check --strict dist/*
+      - name: wheel installs and imports
+        run: |
+          uv venv /tmp/w --python 3.12
+          uv pip install --python /tmp/w/bin/python dist/*.whl
+          /tmp/w/bin/python -c "import fetchlayer, fetchlayer.tools as t; print(fetchlayer.__version__, len(t.list_tools()))"

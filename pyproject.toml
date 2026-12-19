@@ -1,34 +1,93 @@
 [build-system]
-requires = ["hatchling>=1.27"]
+requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
 
 [project]
 name = "fetchlayer"
 dynamic = ["version"]
-description = "FetchLayer Python SDK: the official client for the FetchLayer public-data API (Reddit, X/Twitter, TikTok, Instagram, YouTube, reviews, ad libraries and more) as typed JSON."
+description = "FetchLayer Python SDK: typed sync and async client for the FetchLayer public-data API (Reddit, X/Twitter, TikTok, Instagram, YouTube, Google, app stores, reviews, ad libraries and marketplaces) as typed JSON."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-authors = [{ name = "FetchLayer" }]
-keywords = ["fetchlayer", "fetchlayer-api", "sdk", "api-client", "web-scraping", "social-media-api", "reddit-api", "twitter-api", "tiktok-api", "instagram-api", "youtube-api", "mcp", "ai-agents"]
+authors = [{ name = "FetchLayer", email = "support@fetchlayer.dev" }]
+keywords = [
+  "fetchlayer", "fetchlayer-api", "sdk", "api-client", "web-scraping", "scraper",
+  "social-media-api", "reddit-api", "twitter-api", "x-api", "tiktok-api", "instagram-api",
+  "youtube-api", "google-maps-api", "serp-api", "ad-library", "reviews", "mcp", "ai-agents",
+  "langchain", "openai-tools", "data-extraction", "json", "httpx", "pydantic", "async",
+]
 classifiers = [
-  "Development Status :: 1 - Planning",
+  "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Framework :: AsyncIO",
+  "Framework :: Pydantic :: 2",
   "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
   "Typing :: Typed",
 ]
+dependencies = ["httpx>=0.25,<1", "pydantic>=2.5,<3", "typing-extensions>=4.7"]
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.2"]
 
 [project.urls]
 Homepage = "https://fetchlayer.dev/"
 Documentation = "https://fetchlayer.dev/documentation"
 Repository = "https://github.com/fetchlayer-dev/fetchlayer-python"
+Changelog = "https://github.com/fetchlayer-dev/fetchlayer-python/blob/main/CHANGELOG.md"
+Issues = "https://github.com/fetchlayer-dev/fetchlayer-python/issues"
 "MCP server" = "https://fetchlayer.dev/mcp"
+Pricing = "https://fetchlayer.dev/pricing"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "ruff>=0.6", "mypy>=1.10"]
 
 [tool.hatch.version]
 path = "src/fetchlayer/_version.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/fetchlayer"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/fetchlayer", "scripts", "tests", "examples", "specs", "README.md", "AGENTS.md", "CHANGELOG.md", "LICENSE", "llms.txt", "pyproject.toml"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["specs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["UP006", "UP007", "UP035", "UP045", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/fetchlayer/resources/*" = ["E501", "W505"]
+"src/fetchlayer/models/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/fetchlayer", "tests", "examples"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["langchain_core.*", "respx.*", "openai.*", "anthropic.*", "langchain_openai.*", "langgraph.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: calls the real API (needs FETCHLAYER_API_KEY and FETCHLAYER_LIVE=1)"]
+addopts = "-m 'not live'"
